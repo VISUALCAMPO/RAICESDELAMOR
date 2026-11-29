@@ -1,791 +1,262 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Discurso da Manhã — Raíces del Amor</title>
-<meta name="description" content="Discurso da Manhã — gratidão, palavra, destino e cuidado. Uma jornada contemplativa por Teresa d'Ávila, Coué, Nietzsche, Reiki e CNV.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-:root{
-  --gold:#D4AF37;
-  --gold-light:#EFD990;
-  --turquoise:#38BDF8;
-  --violet:#8B5CF6;
-  --glass:rgba(255,255,255,.05);
-  --border:rgba(255,255,255,.10);
-}
-*{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{
-  font-family:'Inter',sans-serif;
-  color:#F5F5F4;
-  background:
-    radial-gradient(circle at 15% 15%, rgba(56,189,248,.10), transparent 30%),
-    radial-gradient(circle at 85% 65%, rgba(139,92,246,.11), transparent 32%),
-    radial-gradient(circle at 50% 95%, rgba(212,175,55,.08), transparent 40%),
-    linear-gradient(135deg,#07111f,#0b1627,#0f1d34);
-  overflow-x:hidden;
-  line-height:1.9;
-}
-body::before{
-  content:"";position:fixed;inset:0;
-  background:radial-gradient(circle at center,transparent 58%,rgba(0,0,0,.42));
-  pointer-events:none;z-index:1;
-}
-#progress{
-  position:fixed;top:0;left:0;height:3px;width:0%;
-  background:linear-gradient(90deg,#D4AF37,#EFD990);
-  z-index:9999;
-  box-shadow:0 0 12px rgba(212,175,55,.6);
-  transition:width .15s ease-out;
-}
-canvas#particles{
-  position:fixed;inset:0;z-index:0;pointer-events:none;
-}
-/* BACK LINK */
-.back-nav{
-  position:fixed;top:22px;left:22px;z-index:100;
-  padding:10px 20px;
-  background:rgba(7,17,31,.6);
-  backdrop-filter:blur(14px);
-  border:1px solid var(--border);
-  border-radius:999px;
-  text-decoration:none;
-  color:var(--gold-light);
-  font-size:.82rem;letter-spacing:1.5px;
-  transition:.3s;
-}
-.back-nav:hover{background:rgba(212,175,55,.14);border-color:rgba(212,175,55,.5);}
-/* HERO */
-.hero{
-  min-height:100vh;
-  display:flex;flex-direction:column;
-  justify-content:center;align-items:center;
-  text-align:center;
-  padding:120px 24px 80px;
-  position:relative;z-index:2;
-}
-.hero-svg{
-  position:absolute;top:50%;left:50%;
-  transform:translate(-50%,-50%);
-  width:min(90vw,850px);height:auto;
-  opacity:.11;z-index:0;
-  animation:rotateSlow 340s linear infinite;
-}
-@keyframes rotateSlow{to{transform:translate(-50%,-50%) rotate(360deg);}}
-.hero-content{position:relative;z-index:3;}
-.hero-eyebrow{
-  font-size:.85rem;letter-spacing:6px;
-  color:var(--gold-light);opacity:.85;
-  margin-bottom:22px;text-transform:uppercase;
-}
-.hero h1{
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(3rem,8vw,6rem);
-  color:var(--gold-light);
-  font-weight:500;
-  letter-spacing:3px;
-  line-height:1.05;
-  text-shadow:0 0 60px rgba(212,175,55,.2);
-}
-.hero p.lead{
-  max-width:640px;margin:32px auto 0;
-  font-size:1.1rem;line-height:1.9;
-  color:#d4d4d4;font-weight:300;
-  letter-spacing:2px;
-}
-/* SECTIONS */
-.station{
-  width:min(1050px,92%);
-  margin:0 auto 90px;
-  padding:80px 60px;
-  border-radius:32px;
-  background:var(--glass);
-  backdrop-filter:blur(22px);
-  -webkit-backdrop-filter:blur(22px);
-  border:1px solid var(--border);
-  box-shadow:0 30px 90px rgba(0,0,0,.32);
-  position:relative;z-index:2;
-  overflow:hidden;
-  opacity:0;transform:translateY(60px);
-  transition:opacity 1.6s ease,transform 1.6s ease;
-}
-.station.visible{opacity:1;transform:none;}
-.station .geometry{
-  position:absolute;inset:0;
-  display:flex;justify-content:center;align-items:center;
-  opacity:.09;pointer-events:none;
-  z-index:0;
-}
-.station .geometry svg{width:min(90%,720px);height:auto;}
-.station .content{position:relative;z-index:2;}
-.station h2{
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(1.9rem,4vw,2.8rem);
-  color:var(--gold-light);
-  margin-bottom:34px;
-  letter-spacing:2px;
-  text-align:center;
-  font-weight:500;
-}
-.station h3{
-  font-family:'Cormorant Garamond',serif;
-  font-size:1.4rem;
-  color:var(--gold-light);
-  margin:30px 0 12px;
-  font-style:italic;
-  font-weight:400;
-  opacity:.92;
-  text-align:center;
-}
-.station p{
-  max-width:760px;
-  margin:0 auto 22px;
-  text-align:center;
-  color:#e8e8e8;
-  font-weight:300;
-  font-size:1.05rem;
-  line-height:2.1;
-}
-.station p em{
-  color:var(--gold-light);
-  font-style:italic;
-}
-.mantra{
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(1.4rem,3vw,1.95rem);
-  color:var(--gold-light);
-  text-align:center;
-  line-height:1.65;
-  margin:32px auto;
-  max-width:700px;
-  font-style:italic;
-  letter-spacing:1px;
-}
-.final-block{
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(1.6rem,3.5vw,2.3rem);
-  color:var(--gold-light);
-  text-align:center;
-  line-height:1.7;
-  margin:40px auto;
-  max-width:760px;
-  letter-spacing:1px;
-}
-/* GEOMETRY ANIMATIONS */
-.flower-anim{animation:flowerBreathe 14s ease-in-out infinite, flowerRotate 280s linear infinite;transform-origin:center;}
-@keyframes flowerBreathe{0%,100%{opacity:.55;}50%{opacity:.9;}}
-@keyframes flowerRotate{to{transform:rotate(360deg);}}
-.vesica-anim{animation:vesicaFloat 16s ease-in-out infinite;}
-@keyframes vesicaFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
-.rings-anim circle{transform-origin:center;animation:ripple 12s ease-in-out infinite;}
-.rings-anim circle:nth-child(1){animation-delay:0s;}
-.rings-anim circle:nth-child(2){animation-delay:-2s;}
-.rings-anim circle:nth-child(3){animation-delay:-4s;}
-.rings-anim circle:nth-child(4){animation-delay:-6s;}
-.rings-anim circle:nth-child(5){animation-delay:-8s;}
-.rings-anim circle:nth-child(6){animation-delay:-10s;}
-@keyframes ripple{0%,100%{opacity:.25;transform:scale(.96);}50%{opacity:.75;transform:scale(1.04);}}
-.metatron-anim{transform-origin:center;animation:spinSlow 240s linear infinite;}
-@keyframes spinSlow{to{transform:rotate(360deg);}}
-.torus-anim{transform-origin:center;animation:torusPulse 15s ease-in-out infinite;}
-@keyframes torusPulse{0%,100%{transform:scale(1) rotate(0deg);}50%{transform:scale(1.04) rotate(3deg);}}
-.yantra-anim{transform-origin:center;animation:yantraPulse 10s ease-in-out infinite, yantraSpin 200s linear infinite;}
-@keyframes yantraPulse{0%,100%{opacity:.6;}50%{opacity:1;}}
-@keyframes yantraSpin{to{transform:rotate(360deg);}}
-.convergence-anim{transform-origin:center;animation:spinSlow 400s linear infinite, flowerBreathe 20s ease-in-out infinite;}
-/* FINAL */
-.footer{
-  padding:120px 30px 80px;
-  text-align:center;
-  position:relative;z-index:2;
-}
-.footer h2{
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(2.5rem,6vw,4rem);
-  color:var(--gold-light);
-  margin-bottom:30px;
-  letter-spacing:4px;
-}
-.footer .mantra{font-size:clamp(1.5rem,3.5vw,2rem);}
-@media(max-width:700px){
-  .station{padding:50px 26px;margin-bottom:60px;}
-  .back-nav{top:14px;left:14px;padding:8px 16px;font-size:.75rem;}
-}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discurso da Manhã - Raíces del Amor</title>
+    <style>
+        /* Estilo geral da página */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0a0a0a; /* Fundo escuro para foco */
+            color: #e0e0e0;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
 
+        /* Contêiner principal do teleprompter */
+        #teleprompter-container {
+            width: 90%;
+            max-width: 800px;
+            height: 70vh; /* Altura da janela de leitura */
+            overflow: hidden;
+            position: relative;
+            /* Máscara suave nas bordas superior e inferior */
+            -webkit-mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+            mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+        }
 
-/* CAIXA FLUTUANTE */
-/* ✨ FLOATING CONTACT BOX ✨ */
-.floating-contact{
-  position:fixed;
-  bottom:28px;
-  right:28px;
-  z-index:500;
-  font-family:Calibri, Carlito, 'Segoe UI', 'Trebuchet MS', sans-serif;
-  width:310px;
-  max-width:calc(100vw - 32px);
-  padding:22px 26px 20px;
-  border-radius:24px;
-  color:#FFF9E8;
-  background:linear-gradient(135deg,#F2CE58 0%,#E8A020 22%,#D88019 42%,#B8520F 68%,#93380A 88%,#7A2C08 100%);
-  background-size:280% 280%;
-  animation:gradientShift 12s ease-in-out infinite, gentleFloat 5.5s ease-in-out infinite;
-  box-shadow:0 24px 60px rgba(122,44,8,.55),0 8px 22px rgba(0,0,0,.35),0 0 40px rgba(212,175,55,.25),inset 0 1px 0 rgba(255,240,200,.45),inset 0 -1px 0 rgba(80,20,0,.25);
-  border:1px solid rgba(255,220,150,.5);
-  overflow:hidden;
-  text-shadow:0 1px 3px rgba(60,20,0,.75),0 0 10px rgba(60,20,0,.35);
-}
-.floating-contact::before{
-  content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);
-  animation:shine 7s ease-in-out infinite;pointer-events:none;
-}
-.fc-title{font-size:1.2rem;font-weight:700;letter-spacing:1.2px;color:#FFFDF5;margin-bottom:3px;}
-.fc-subtitle{font-size:.92rem;font-style:italic;font-weight:600;color:#FFF3D4;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid rgba(255,230,170,.45);letter-spacing:.4px;}
-.fc-item{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:.95rem;color:#FFF9E8;text-decoration:none;transition:.3s;font-weight:500;}
-.fc-item:hover{color:#FFF;transform:translateX(3px);}
-.fc-item svg{width:19px;height:19px;flex-shrink:0;filter:drop-shadow(0 1px 2px rgba(60,20,0,.55));opacity:.95;}
-.fc-wa{margin-top:12px;padding:10px 14px;background:rgba(60,20,0,.28);border:1px solid rgba(255,230,170,.35);border-radius:12px;font-weight:600;letter-spacing:.3px;animation:waPulse 3.5s ease-in-out infinite;}
-@keyframes gradientShift{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
-@keyframes gentleFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
-@keyframes shine{0%,60%{left:-100%;}100%{left:100%;}}
-@keyframes waPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,230,180,.4);}50%{box-shadow:0 0 0 8px rgba(255,230,180,0);}}
-@media(max-width:700px){
-  .floating-contact{bottom:16px;right:16px;width:270px;padding:18px 20px 16px;border-radius:20px;}
-  .fc-title{font-size:1.05rem;}
-  .fc-subtitle{font-size:.85rem;}
-  .fc-item{font-size:.86rem;}
-}
+        /* O texto que irá rolar */
+        #text-to-scroll {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem 0;
+            font-size: 1.5rem;
+            line-height: 1.8;
+            text-align: center;
+            white-space: pre-wrap; /* Preserva quebras de linha do texto */
+            /* O texto começa abaixo da área visível */
+            transform: translateY(100%);
+            will-change: transform; /* Otimização de performance */
+        }
 
-  
-  
-</style>
+        /* Estilo dos títulos dentro do texto */
+        #text-to-scroll h2 {
+            font-size: 1.8rem;
+            color: #f0e6d2;
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            font-weight: normal;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        #text-to-scroll h2:first-child {
+            margin-top: 0;
+        }
+
+        /* Controles */
+        #controls {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        button {
+            background: none;
+            border: 1px solid #e0e0e0;
+            color: #e0e0e0;
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: #e0e0e0;
+            color: #0a0a0a;
+        }
+
+        /* Controle de velocidade */
+        .speed-control {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: #a0a0a0;
+            font-size: 0.85rem;
+        }
+
+        input[type="range"] {
+            width: 100px;
+            accent-color: #f0e6d2;
+        }
+    </style>
 </head>
 <body>
 
-<div id="progress"></div>
-<canvas id="particles"></canvas>
-<a href="index.html" class="back-nav">← Voltar</a>
+    <div id="teleprompter-container">
+        <div id="text-to-scroll">
+            <h2>Discurso da Manhã</h2>
+            <p>Bom dia, Vida. Bom dia, Fonte de todo bem. Bom dia, consciência que desperta em mim. Antes da pressa, eu escolho o centro.</p>
 
-<section class="hero">
-  <svg class="hero-svg" viewBox="0 0 800 800" aria-hidden="true">
-    <g fill="none" stroke="#D4AF37" stroke-width="1.1">
-      <circle cx="400" cy="400" r="60"/>
-      <circle cx="460" cy="400" r="60"/>
-      <circle cx="340" cy="400" r="60"/>
-      <circle cx="430" cy="348" r="60"/>
-      <circle cx="370" cy="348" r="60"/>
-      <circle cx="430" cy="452" r="60"/>
-      <circle cx="370" cy="452" r="60"/>
-      <circle cx="400" cy="296" r="60"/>
-      <circle cx="400" cy="504" r="60"/>
-      <circle cx="490" cy="348" r="60"/>
-      <circle cx="310" cy="348" r="60"/>
-      <circle cx="490" cy="452" r="60"/>
-      <circle cx="310" cy="452" r="60"/>
-      <circle cx="460" cy="296" r="60"/>
-      <circle cx="340" cy="296" r="60"/>
-      <circle cx="460" cy="504" r="60"/>
-      <circle cx="340" cy="504" r="60"/>
-      <circle cx="520" cy="400" r="60"/>
-      <circle cx="280" cy="400" r="60"/>
-    </g>
-  </svg>
-  <div class="hero-content">
-    <div class="hero-eyebrow">Raíces del Amor</div>
-    <h1>Discurso da Manhã</h1>
-    <p class="lead">Gratidão · Palavra · Destino · Cuidado</p>
-  </div>
-</section>
+            <h2>Teresa &amp; Gratidão</h2>
+            <p>Com Santa Teresa d'Ávila, eu aquieto o peito: que a serenidade me habite… que a confiança me sustente. Tudo passa. Deus permanece. A paciência tudo alcança. Quem tem Deus tudo encontra. Só Deus basta.</p>
+            <p>Por isso, agradeço. Agradeço mesmo quando tudo ainda pede ajuste: estou vivo, respirando, capaz de recomeçar. Agradeço pelo corpo que me sustenta, pelas mãos que cuidam e reparam, pela escuta que amadureceu com os anos. Agradeço pela Elena, pelo nosso caminho de amor e cura, por cada pessoa que confia em mim. Agradeço pelo que chegou e pelo que ainda está a caminho; pelo que entendo e pelo que ainda estou aprendendo.</p>
+            <p>Que minha mansidão seja firmeza serena. Que minha firmeza seja mansidão desperta. Que eu tenha a determinada determinação de quem permanece fiel ao essencial.</p>
 
-<!-- ABERTURA -->
-<section class="station">
-  <div class="geometry">
-    <svg viewBox="0 0 800 800" class="flower-anim">
-      <g fill="none" stroke="#D4AF37" stroke-width="1">
-        <circle cx="400" cy="400" r="70"/>
-        <circle cx="470" cy="400" r="70"/>
-        <circle cx="330" cy="400" r="70"/>
-        <circle cx="435" cy="339" r="70"/>
-        <circle cx="365" cy="339" r="70"/>
-        <circle cx="435" cy="461" r="70"/>
-        <circle cx="365" cy="461" r="70"/>
-        <circle cx="400" cy="279" r="70"/>
-        <circle cx="400" cy="521" r="70"/>
-        <circle cx="505" cy="339" r="70"/>
-        <circle cx="295" cy="339" r="70"/>
-        <circle cx="505" cy="461" r="70"/>
-        <circle cx="295" cy="461" r="70"/>
-        <circle cx="470" cy="279" r="70"/>
-        <circle cx="330" cy="279" r="70"/>
-        <circle cx="470" cy="521" r="70"/>
-        <circle cx="330" cy="521" r="70"/>
-        <circle cx="540" cy="400" r="70"/>
-        <circle cx="260" cy="400" r="70"/>
-      </g>
-    </svg>
-  </div>
-  <div class="content">
-    <p>Bom dia, Vida.</p>
-    <p>Bom dia, Fonte de todo bem.</p>
-    <p>Bom dia, consciência que desperta em mim.</p>
-    <p style="margin-top:38px;">Antes da pressa, eu escolho o centro.</p>
-  </div>
-</section>
+            <h2>Contingência</h2>
+            <p>Reconheço a mais humana das verdades: sou contingente. Recebi a vida antes de qualquer escolha minha. Meu alcance é limitado; minha interdependência é real. Sou frágil, finito, atravessado por acaso e por cuidado. Que isso me irmane e me eleve.</p>
+            <p>Porque cada pessoa que eu encontrar hoje também é contingente: também teme, espera, ama alguém, carrega uma história que eu desconheço. Toda pessoa é pertencimento. Toda pessoa é mais que uma dificuldade. Cada um é um mundo pedindo cuidado.</p>
 
-<!-- TERESA E GRATIDÃO -->
-<section class="station">
-  <div class="geometry">
-    <svg viewBox="0 0 800 800" class="flower-anim">
-      <g fill="none" stroke="#D4AF37" stroke-width="1">
-        <circle cx="400" cy="400" r="70"/>
-        <circle cx="470" cy="400" r="70"/>
-        <circle cx="330" cy="400" r="70"/>
-        <circle cx="435" cy="339" r="70"/>
-        <circle cx="365" cy="339" r="70"/>
-        <circle cx="435" cy="461" r="70"/>
-        <circle cx="365" cy="461" r="70"/>
-        <circle cx="400" cy="279" r="70"/>
-        <circle cx="400" cy="521" r="70"/>
-        <circle cx="505" cy="339" r="70"/>
-        <circle cx="295" cy="339" r="70"/>
-        <circle cx="505" cy="461" r="70"/>
-        <circle cx="295" cy="461" r="70"/>
-      </g>
-    </svg>
-  </div>
-  <div class="content">
-    <h2>Teresa & Gratidão</h2>
-    <p>
-      Com Santa Teresa d'Ávila, eu aquieto o peito:<br>
-      <em>que a serenidade me habite… que a confiança me sustente.</em>
-    </p>
-    <div class="mantra">
-      Tudo passa.<br>
-      Deus permanece.<br>
-      A paciência tudo alcança.<br>
-      Quem tem Deus tudo encontra.<br>
-      Só Deus basta.
+            <h2>Palavra Interior</h2>
+            <p>Com Émile Coué, eu educo minha mente com doçura. Solto o esforço contra mim mesmo e deixo a imaginação aprender um novo caminho. Por isso, repito com naturalidade, como quem rega uma semente: Todos os dias, sob todos os pontos de vista, vou cada vez melhor. Todos os dias, sob todos os pontos de vista, vou cada vez melhor. Todos os dias, sob todos os pontos de vista, vou cada vez melhor.</p>
+
+            <h2>Destino</h2>
+            <p>Com Nietzsche, eu afirmo a vida. Amor fati: amor ao destino. Mais que suportar o necessário: amá-lo… e, a partir dele, criar. Quero um dia verdadeiro, inteiro, desperto. Que o difícil me fortaleça com o coração preservado. Que eu transforme dor em aprendizado, livre de ressentimento; peso em força.</p>
+            <p>Que eu me encontre em mim: que eu me torne quem sou. <strong>Que eu tenha um porquê bastante forte para atravessar qualquer como.</strong> Que minha potência se expresse como proteção, e minha força como serviço. Superar-me elevando também quem caminha comigo.</p>
+
+            <h2>Cuidado</h2>
+            <p>Com o Reiki, eu transformo princípio em gesto. Só por hoje… cultivo a serenidade diante do que me desafia. Só por hoje… confio no fluxo e cuido do que está ao meu alcance. Só por hoje… sou grato. Só por hoje… trabalho com honestidade. Só por hoje… sou gentil com todos os seres.</p>
+            <p>E se a irritação ou a preocupação vierem, que eu as escute antes de agir: como mensageiras de necessidades, chamando-me de volta ao cuidado. Que minhas mãos sejam presença, oferecida com consentimento e expectativas honestas. Que eu cuide de mim como base do cuidado…</p>
+        </div>
     </div>
-    <p>Por isso, agradeço.</p>
-    <p>
-      Agradeço mesmo quando tudo ainda pede ajuste: estou vivo, respirando, capaz de recomeçar.
-    </p>
-    <p>
-      Agradeço pelo corpo que me sustenta, pelas mãos que cuidam e reparam, pela escuta que amadureceu com os anos.
-    </p>
-    <p>
-      Agradeço pela Elena, pelo nosso caminho de amor e cura, por cada pessoa que confia em mim.
-    </p>
-    <p>
-      Agradeço pelo que chegou e pelo que ainda está a caminho; pelo que entendo e pelo que ainda estou aprendendo.
-    </p>
-    <p>
-      Que minha mansidão seja firmeza serena.<br>
-      Que minha firmeza seja mansidão desperta.
-    </p>
-    <p>
-      Que eu tenha a determinada determinação de quem permanece fiel ao essencial.
-    </p>
-  </div>
-</section>
 
-<!-- CONTINGÊNCIA - VESICA PISCIS -->
-<section class="station">
-  <div class="geometry">
-    <svg viewBox="0 0 800 800" class="vesica-anim">
-      <g fill="none" stroke="#D4AF37" stroke-width="1.1">
-        <circle cx="340" cy="400" r="180"/>
-        <circle cx="460" cy="400" r="180"/>
-        <path d="M400 220 Q540 400 400 580 Q260 400 400 220 Z" fill="rgba(212,175,55,.05)"/>
-        <line x1="400" y1="220" x2="400" y2="580" stroke-dasharray="4 8" opacity=".6"/>
-      </g>
-    </svg>
-  </div>
-  <div class="content">
-    <h2>Contingência</h2>
-    <p>
-      Reconheço a mais humana das verdades: <em>sou contingente.</em>
-    </p>
-    <p>
-      Recebi a vida antes de qualquer escolha minha.<br>
-      Meu alcance é limitado; minha interdependência é real.
-    </p>
-    <p>
-      Sou frágil, finito, atravessado por acaso e por cuidado.<br>
-      Que isso me irmane e me eleve.
-    </p>
-    <p>
-      Porque cada pessoa que eu encontrar hoje também é contingente:<br>
-      também teme, espera, ama alguém, carrega uma história que eu desconheço.
-    </p>
-    <div class="mantra">
-      Toda pessoa é pertencimento.<br>
-      Toda pessoa é mais que uma dificuldade.<br>
-      Cada um é um mundo pedindo cuidado.
+    <div id="controls">
+        <button id="play-pause-btn">Pausar</button>
+        <div class="speed-control">
+            <label for="speed-slider">Velocidade</label>
+            <input type="range" id="speed-slider" min="0.2" max="2" step="0.1" value="0.8">
+        </div>
     </div>
-  </div>
-</section>
 
-<!-- COUÉ - ONDAS -->
-<section class="station">
-  <div class="geometry">
-    <svg viewBox="0 0 800 800" class="rings-anim">
-      <g fill="none" stroke="#8B5CF6" stroke-width="1">
-        <circle cx="400" cy="400" r="60"/>
-        <circle cx="400" cy="400" r="120"/>
-        <circle cx="400" cy="400" r="180"/>
-        <circle cx="400" cy="400" r="240"/>
-        <circle cx="400" cy="400" r="300"/>
-        <circle cx="400" cy="400" r="360"/>
-      </g>
-    </svg>
-  </div>
-  <div class="content">
-    <h2>Palavra Interior</h2>
-    <p>
-      Com Émile Coué, eu educo minha mente com doçura.
-    </p>
-    <p>
-      Solto o esforço contra mim mesmo<br>
-      e deixo a imaginação aprender um novo caminho.
-    </p>
-    <p>
-      Por isso, repito com naturalidade, como quem rega uma semente:
-    </p>
-    <div class="mantra">
-      Todos os dias, sob todos os pontos de vista,<br>
-      vou cada vez melhor.
-    </div>
-    <div class="mantra">
-      Todos os dias, sob todos os pontos de vista,<br>
-      vou cada vez melhor.
-    </div>
-    <div class="mantra">
-      Todos os dias, sob todos os pontos de vista,<br>
-      vou cada vez melhor.
-    </div>
-  </div>
-</section>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const textElement = document.getElementById('text-to-scroll');
+            const container = document.getElementById('teleprompter-container');
+            const playPauseBtn = document.getElementById('play-pause-btn');
+            const speedSlider = document.getElementById('speed-slider');
 
-<!-- NIETZSCHE - METATRON -->
-<section class="station">
-  <div class="geometry">
-    <svg viewBox="0 0 800 800" class="metatron-anim">
-      <g fill="none" stroke="#D4AF37" stroke-width="0.9">
-        <circle cx="400" cy="400" r="60"/>
-        <circle cx="460" cy="400" r="60"/>
-        <circle cx="340" cy="400" r="60"/>
-        <circle cx="430" cy="348" r="60"/>
-        <circle cx="370" cy="348" r="60"/>
-        <circle cx="430" cy="452" r="60"/>
-        <circle cx="370" cy="452" r="60"/>
-        <circle cx="490" cy="348" r="60"/>
-        <circle cx="310" cy="348" r="60"/>
-        <circle cx="490" cy="452" r="60"/>
-        <circle cx="310" cy="452" r="60"/>
-        <circle cx="400" cy="296" r="60"/>
-        <circle cx="400" cy="504" r="60"/>
-        <line x1="400" y1="296" x2="400" y2="504"/>
-        <line x1="340" y1="400" x2="460" y2="400"/>
-        <line x1="370" y1="348" x2="430" y2="452"/>
-        <line x1="430" y1="348" x2="370" y2="452"/>
-        <line x1="310" y1="348" x2="490" y2="452"/>
-        <line x1="490" y1="348" x2="310" y2="452"/>
-        <line x1="400" y1="296" x2="490" y2="452"/>
-        <line x1="400" y1="296" x2="310" y2="452"/>
-        <line x1="400" y1="504" x2="490" y2="348"/>
-        <line x1="400" y1="504" x2="310" y2="348"/>
-        <line x1="310" y1="348" x2="490" y2="348"/>
-        <line x1="310" y1="452" x2="490" y2="452"/>
-        <line x1="370" y1="348" x2="430" y2="348"/>
-        <line x1="370" y1="452" x2="430" y2="452"/>
-      </g>
-    </svg>
-  </div>
-  <div class="content">
-    <h2>Destino</h2>
-    <p>
-      Com Nietzsche, eu afirmo a vida.
-    </p>
-    <p>
-      <em>Amor fati: amor ao destino.</em>
-    </p>
-    <p>
-      Mais que suportar o necessário: amá-lo… e, a partir dele, criar.
-    </p>
-    <p>
-      Quero um dia verdadeiro, inteiro, desperto.
-    </p>
-    <p>
-      Que o difícil me fortaleça com o coração preservado.<br>
-      Que eu transforme dor em aprendizado, livre de ressentimento; peso em força.
-    </p>
-    <p>
-      Que eu me encontre em mim: que eu me torne quem sou.
-    </p>
-    <p>
-      Que eu tenha um porquê bastante forte para atravessar qualquer como.
-    </p>
-    <p>
-      Que minha potência se expresse como proteção, e minha força como serviço.
-    </p>
-    <div class="mantra">
-      Superar-me elevando também quem caminha comigo.
-    </div>
-  </div>
-</section>
+            let isPaused = false;
+            let animationFrameId;
+            let lastTimestamp = 0;
+            let currentY = 0; // Posição Y atual do texto
+            let speed = parseFloat(speedSlider.value); // Velocidade base (pixels por segundo)
 
-<!-- REIKI - TORUS -->
-<section class="station">
-  <div class="geometry">
-    <svg viewBox="0 0 800 800" class="torus-anim">
-      <defs>
-        <linearGradient id="torusGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#38BDF8"/>
-          <stop offset="50%" stop-color="#8BD5FF"/>
-          <stop offset="100%" stop-color="#D4AF37"/>
-        </linearGradient>
-      </defs>
-      <g fill="none" stroke="url(#torusGrad)" stroke-width="1.2">
-        <ellipse cx="400" cy="400" rx="280" ry="105"/>
-        <ellipse cx="400" cy="400" rx="280" ry="160"/>
-        <ellipse cx="400" cy="400" rx="280" ry="215"/>
-        <ellipse cx="400" cy="400" rx="105" ry="280"/>
-        <ellipse cx="400" cy="400" rx="160" ry="280"/>
-        <ellipse cx="400" cy="400" rx="215" ry="280"/>
-      </g>
-    </svg>
-  </div>
-  <div class="content">
-    <h2>Cuidado</h2>
-    <p>
-      Com o Reiki, eu transformo princípio em gesto.
-    </p>
-    <div class="mantra">
-      Só por hoje… cultivo a serenidade diante do que me desafia.<br>
-      Só por hoje… confio no fluxo e cuido do que está ao meu alcance.<br>
-      Só por hoje… sou grato.<br>
-      Só por hoje… trabalho com honestidade.<br>
-      Só por hoje… sou gentil com todos os seres.
-    </div>
-    <p>
-      E se a irritação ou a preocupação vierem, que eu as escute antes de agir:<br>
-      como mensageiras de necessidades, chamando-me de volta ao cuidado.
-    </p>
-    <p>
-      Que minhas mãos sejam presença, oferecida com consentimento e expectativas honestas.
-    </p>
-    <p>
-      Que eu cuide de mim como base do cuidado que ofereço a todos.
-    </p>
-    <p>
-      Que eu respeite o consentimento, a recusa e o tempo de cada um.
-    </p>
-    <p>
-      Que eu reconheça o bem que passa por mim e o devolva em gratidão.
-    </p>
-  </div>
-</section>
+            // Altura total do texto e do contêiner para cálculos
+            let textHeight = 0;
+            let containerHeight = 0;
 
-<!-- CNV - SRI YANTRA -->
-<section class="station">
-  <div class="geometry">
-    <svg viewBox="0 0 800 800" class="yantra-anim">
-      <g fill="none" stroke="#D4AF37" stroke-width="1">
-        <polygon points="400,120 600,560 200,560"/>
-        <polygon points="400,680 600,240 200,240"/>
-        <polygon points="400,170 560,540 240,540"/>
-        <polygon points="400,630 560,260 240,260"/>
-        <polygon points="400,220 520,520 280,520"/>
-        <polygon points="400,580 520,280 280,280"/>
-        <polygon points="260,340 540,340 400,560"/>
-        <polygon points="260,460 540,460 400,240"/>
-        <polygon points="400,320 460,480 340,480"/>
-        <circle cx="400" cy="400" r="12"/>
-      </g>
-    </svg>
-  </div>
-  <div class="content">
-    <h2>Escuta Compassiva</h2>
-    <p>
-      Que o amor ao próximo seja conduta viva.
-    </p>
-    <p>
-      Que eu observe fatos antes de avaliar;<br>
-      nomeie o que sinto em primeira pessoa;<br>
-      reconheça o que preciso como necessidade humana;<br>
-      faça pedidos claros, possíveis e livres.
-    </p>
-    <p>
-      Que eu escute por trás da fala dura a necessidade viva.
-    </p>
-    <p>
-      Que eu mantenha pedido como convite, limite como cuidado, discordância como diálogo.
-    </p>
-    <p>
-      Que eu expresse meus limites com cuidado e acolha os limites do outro com inteireza.
-    </p>
-    <p>
-      Que eu fale a verdade com ternura e ouça a verdade com abertura.
-    </p>
-    <div class="mantra">
-      Justiça com ternura é firmeza humana;<br>
-      ternura com justiça é cuidado inteiro.
-    </div>
-  </div>
-</section>
+            function calculateDimensions() {
+                // Força o recálculo para obter as alturas reais
+                textElement.style.transform = `translateY(0px)`;
+                textHeight = textElement.scrollHeight;
+                containerHeight = container.offsetHeight;
 
-<!-- SÍNTESE FINAL -->
-<section class="station">
-  <div class="geometry">
-    <svg viewBox="0 0 800 800" class="convergence-anim">
-      <g fill="none" stroke="#D4AF37" stroke-width="0.8" opacity=".85">
-        <circle cx="400" cy="400" r="60"/>
-        <circle cx="460" cy="400" r="60"/>
-        <circle cx="340" cy="400" r="60"/>
-        <circle cx="430" cy="348" r="60"/>
-        <circle cx="370" cy="348" r="60"/>
-        <circle cx="430" cy="452" r="60"/>
-        <circle cx="370" cy="452" r="60"/>
-        <circle cx="400" cy="296" r="60"/>
-        <circle cx="400" cy="504" r="60"/>
-        <polygon points="400,120 600,560 200,560"/>
-        <polygon points="400,680 600,240 200,240"/>
-        <ellipse cx="400" cy="400" rx="260" ry="100"/>
-        <ellipse cx="400" cy="400" rx="100" ry="260"/>
-        <circle cx="400" cy="400" r="240"/>
-        <circle cx="400" cy="400" r="300"/>
-      </g>
-    </svg>
-  </div>
-  <div class="content">
-    <h2>Síntese</h2>
-    <p>
-      Hoje, uno as vozes:<br>
-      a confiança de Teresa,<br>
-      a doçura de Coué,<br>
-      o sim de Nietzsche,<br>
-      a gentileza do Reiki,<br>
-      a escuta compassiva da CNV,<br>
-      e a humildade de saber-me contingente.
-    </p>
-    <div class="final-block">
-      Por isso, hoje:<br>
-      a serenidade guarda meu centro;<br>
-      minha palavra constrói;<br>
-      meu destino é amado e trabalhado;<br>
-      minhas mãos servem com consentimento;<br>
-      minha fala observa, sente, precisa e pede;<br>
-      meu coração lembra que o outro também é frágil.
-    </div>
-    <p>
-      Que eu trabalhe com honestidade, fale com verdade, cuide com presença, descanse com tranquilidade.
-    </p>
-    <p>
-      Que eu seja instrumento de cuidado, lembrando também de mim.
-    </p>
-    <p>
-      Que ao anoitecer eu possa dizer com o coração inteiro:<br>
-      <em>"criei, amei, cuidei, escutei, superei".</em>
-    </p>
-  </div>
-</section>
+                // Posição inicial: o texto começa completamente abaixo do contêiner visível
+                // para simular a subida do texto a partir da parte inferior.
+                currentY = containerHeight;
+                textElement.style.transform = `translateY(${currentY}px)`;
+            }
 
-<footer class="footer">
-  <h2>Gratidão</h2>
-  <div class="mantra">Gratidão… Gratidão… Gratidão…</div>
-  <div class="mantra">
-    Assim é.<br>
-    Assim quero.<br>
-    Assim começo.
-  </div>
-</footer>
+            // A função de animação principal
+            function animate(timestamp) {
+                if (isPaused) {
+                    animationFrameId = requestAnimationFrame(animate);
+                    return;
+                }
 
-<script>
-// Barra de progresso
-const progress = document.getElementById('progress');
-function updateProgress(){
-  const total = document.documentElement.scrollHeight - window.innerHeight;
-  const value = total > 0 ? window.scrollY / total : 0;
-  progress.style.width = (value*100) + '%';
-}
-window.addEventListener('scroll', updateProgress);
-updateProgress();
+                if (!lastTimestamp) {
+                    lastTimestamp = timestamp;
+                }
 
-// Particles
-const canvas = document.getElementById('particles');
-const ctx = canvas.getContext('2d');
-let particles = [];
-function resize(){
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-}
-resize();
-window.addEventListener('resize', resize);
-const N = window.innerWidth < 700 ? 60 : 130;
-for(let i=0;i<N;i++){
-  particles.push({
-    x: Math.random()*canvas.width,
-    y: Math.random()*canvas.height,
-    s: Math.random()*1.8+0.4,
-    v: Math.random()*0.35+0.08,
-    drift: (Math.random()-0.5)*0.15,
-    a: Math.random()*0.5+0.2
-  });
-}
-function animate(){
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  particles.forEach(p=>{
-    p.y -= p.v;
-    p.x += p.drift;
-    if(p.y < -10){ p.y = canvas.height+10; p.x = Math.random()*canvas.width; }
-    if(p.x < -10) p.x = canvas.width+10;
-    if(p.x > canvas.width+10) p.x = -10;
-    ctx.beginPath();
-    ctx.arc(p.x,p.y,p.s,0,Math.PI*2);
-    ctx.fillStyle = `rgba(212,175,55,${p.a*0.45})`;
-    ctx.fill();
-  });
-  requestAnimationFrame(animate);
-}
-animate();
+                // Calcula o tempo decorrido desde o último frame
+                const deltaTime = (timestamp - lastTimestamp) / 1000; // em segundos
+                lastTimestamp = timestamp;
 
-// Reveal
-const io = new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){ e.target.classList.add('visible'); }
-  });
-},{threshold:.12});
-document.querySelectorAll('.station').forEach(s=>io.observe(s));
-</script>
+                // Atualiza a posição Y com base na velocidade
+                // O texto sobe (diminui o Y) para que o início apareça primeiro.
+                // Multiplicamos por 100 para converter a velocidade do slider em pixels/segundo.
+                currentY -= speed * 60 * deltaTime; // 60 é um fator de escala para a velocidade
 
+                // Aplica a transformação
+                textElement.style.transform = `translateY(${currentY}px)`;
 
-<!-- // CAIXA FLUTUANTE DE CONTATOS FINAL -->
+                // Para a animação quando o texto sai completamente da tela pelo topo
+                if (Math.abs(currentY) > textHeight + 200) { // 200px de margem extra
+                    isPaused = true;
+                    playPauseBtn.textContent = 'Iniciar';
+                    return;
+                }
 
-<div class="floating-contact" role="complementary" aria-label="Informações de contato">
-  <div class="fc-title">Raíces del Amor</div>
-  <div class="fc-subtitle">Terapeuta Elena Aberastain</div>
-  <div class="fc-item">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7m0 9.5A2.5 2.5 0 0 1 9.5 9 2.5 2.5 0 0 1 12 6.5 2.5 2.5 0 0 1 14.5 9a2.5 2.5 0 0 1-2.5 2.5"/></svg>
-    <span>Rua Felipe Aché, 567</span>
-  </div>
-  <a class="fc-item" href="https://instagram.com/elenaaberastain" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
-    <span>@elenaaberastain</span>
-  </a>
-  <a class="fc-item" href="https://instagram.com/raicesdelamor_rp" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
-    <span>@raicesdelamor_rp</span>
-  </a>
-  <a class="fc-item fc-wa" href="https://wa.me/5516992221496" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4a7.94 7.94 0 0 0-6.9 11.9L4 20l4.2-1.1a7.93 7.93 0 0 0 3.84.98h.004a7.94 7.94 0 0 0 5.56-13.56M12.05 18.5h-.003a6.6 6.6 0 0 1-3.36-.92l-.24-.14-2.5.65.67-2.43-.16-.25a6.6 6.6 0 0 1 5.59-9.92 6.59 6.59 0 0 1 6.59 6.6 6.6 6.6 0 0 1-6.59 6.41m3.62-4.94c-.2-.1-1.18-.58-1.36-.65s-.31-.1-.44.1-.5.66-.62.79-.24.15-.44.05a5.42 5.42 0 0 1-1.59-.98 6 6 0 0 1-1.11-1.38c-.11-.2-.01-.31.09-.41s.2-.24.3-.36.13-.2.2-.34a.37.37 0 0 0 0-.35c-.05-.1-.44-1.07-.6-1.47s-.32-.34-.44-.34h-.38a.72.72 0 0 0-.52.24 2.19 2.19 0 0 0-.69 1.63 3.82 3.82 0 0 0 .8 2.03 8.77 8.77 0 0 0 3.35 2.96 11.5 11.5 0 0 0 1.12.41 2.7 2.7 0 0 0 1.24.08 2.03 2.03 0 0 0 1.33-.94 1.64 1.64 0 0 0 .11-.94c-.05-.08-.18-.13-.38-.23"/></svg>
-    <span>wa.me/5516992221496</span>
-  </a>
-</div>
-  
+                animationFrameId = requestAnimationFrame(animate);
+            }
+
+            // Inicia a animação
+            function startAnimation() {
+                if (animationFrameId) {
+                    cancelAnimationFrame(animationFrameId);
+                }
+                lastTimestamp = 0; // Reseta o timestamp para evitar saltos
+                animationFrameId = requestAnimationFrame(animate);
+            }
+
+            // Controle de Play/Pause
+            playPauseBtn.addEventListener('click', () => {
+                if (isPaused) {
+                    // Se estiver pausado, retoma
+                    isPaused = false;
+                    playPauseBtn.textContent = 'Pausar';
+                    lastTimestamp = 0; // Reseta para evitar salto de tempo
+                    startAnimation();
+                } else {
+                    // Se estiver rodando, pausa
+                    isPaused = true;
+                    playPauseBtn.textContent = 'Retomar';
+                    // A animação continua sendo chamada, mas retorna cedo por causa do isPaused
+                }
+            });
+
+            // Controle de Velocidade
+            speedSlider.addEventListener('input', (e) => {
+                speed = parseFloat(e.target.value);
+            });
+
+            // Inicialização
+            // Espera um pouco para garantir que as fontes e o layout estejam prontos
+            setTimeout(() => {
+                calculateDimensions();
+                // Define a posição inicial para que o texto comece a subir de baixo para cima
+                currentY = containerHeight;
+                textElement.style.transform = `translateY(${currentY}px)`;
+                startAnimation();
+            }, 100);
+
+            // Recalcula as dimensões se a janela for redimensionada
+            window.addEventListener('resize', () => {
+                // Pausa temporariamente para evitar comportamentos estranhos
+                const wasPaused = isPaused;
+                isPaused = true;
+                calculateDimensions();
+                isPaused = wasPaused;
+            });
+        });
+    </script>
 </body>
-</html>
+</html> 
